@@ -2,34 +2,34 @@
 
 ## 1. Project Overview
 
-This project focuses on developing and evaluating a multi-layer fully connected neural network for classifying different varieties of dry beans. The neural network is implemented from scratch using Python and NumPy, without using deep learning frameworks such as TensorFlow or PyTorch for model construction and training.
+This project focuses on developing and evaluating a multi-layer fully connected neural network to classify different varieties of dry beans. The neural network is implemented from scratch using Python and NumPy, without using deep learning frameworks such as TensorFlow or PyTorch for neural network construction and training.
 
-The main objective is to understand the internal working principles of neural networks, including forward propagation, activation functions, backpropagation, gradient calculation, optimisation algorithms and regularisation techniques.
+The main purpose of this project is to understand the internal working principles of neural networks, including forward propagation, activation functions, backpropagation, gradient calculation, optimisation algorithms and regularisation techniques.
 
-The project also investigates how different neural network architectures, activation functions, optimisation methods and dropout configurations influence classification performance.
+The project also evaluates different neural network architectures, activation functions, optimisation methods and dropout configurations to understand their influence on classification performance.
 
 ## 2. Project Objectives
 
 The main objectives are:
 
 - Select and analyse a suitable classification dataset.
-- Preprocess numerical data for neural network training.
+- Perform data cleaning, preprocessing and exploratory data analysis.
 - Implement Sigmoid, ReLU and Softmax activation functions.
-- Implement forward and backward propagation.
-- Develop inverted dropout for regularisation.
+- Develop forward and backward propagation.
+- Implement inverted dropout for regularisation.
 - Implement Stochastic Gradient Descent (SGD).
 - Implement SGD with Momentum.
 - Develop a configurable fully connected neural network using object-oriented programming.
-- Compare different network architectures and hyperparameters.
-- Evaluate model performance using appropriate classification metrics.
+- Compare different neural network architectures and hyperparameters.
+- Evaluate model performance using classification metrics and visualisations.
 
 ## 3. Dataset Description
 
-This project uses the **Dry Bean Dataset**, available from the UCI Machine Learning Repository.
+This project uses the **Dry Bean Dataset**, obtained from the UCI Machine Learning Repository.
 
 **Dataset source:** https://archive.ics.uci.edu/dataset/602/dry+bean+dataset
 
-The dataset contains numerical measurements extracted from images of dry beans. Each record represents a bean sample described through geometric and shape-related measurements.
+The dataset contains numerical measurements extracted from images of dry beans. Each record represents an individual bean sample described through geometric and shape-related measurements.
 
 ### 3.1 Dataset Information
 
@@ -38,12 +38,11 @@ The dataset contains numerical measurements extracted from images of dry beans. 
 | Dataset name | Dry Bean Dataset |
 | Source | UCI Machine Learning Repository |
 | Original records | 13,611 |
+| Records after duplicate removal | 13,543 |
 | Input features | 16 |
 | Classification classes | 7 |
 | Data type | Numerical |
 | Problem type | Multi-class classification |
-
-The original dataset contains 13,611 records. Duplicate removal and preprocessing are performed before training.
 
 ### 3.2 Classification Categories
 
@@ -59,7 +58,7 @@ The seven bean varieties are:
 
 ### 3.3 Input Features
 
-The dataset includes 16 numerical features:
+The dataset contains 16 numerical features:
 
 - Area
 - Perimeter
@@ -78,35 +77,40 @@ The dataset includes 16 numerical features:
 - Shape Factor 3
 - Shape Factor 4
 
-These features describe the physical dimensions and geometric characteristics of the beans.
+These measurements describe the physical dimensions and geometric characteristics of the beans.
 
 ### 3.4 Reason for Dataset Selection
 
-The Dry Bean Dataset was selected because it provides a suitable multi-class classification problem for implementing a neural network from scratch. It contains several numerical features and seven target categories, making it useful for evaluating different network architectures and learning algorithms.
-
-The dataset also provides an opportunity to study how activation functions, optimisation methods and dropout influence classification performance.
+The Dry Bean Dataset was selected because it provides a suitable multi-class classification problem for implementing a neural network from scratch. It contains multiple numerical features and seven target categories, making it useful for investigating how different neural network configurations influence classification performance.
 
 ## 4. Data Preprocessing
 
-Data preprocessing is an important stage because neural networks are sensitive to the scale and quality of input features.
+Data preprocessing is important because neural networks are sensitive to the scale and quality of input features.
 
-The following preprocessing operations are performed:
+The following operations are performed:
 
 1. **Dataset loading:** The original Excel dataset is extracted and loaded using Python libraries.
-2. **Duplicate removal:** Duplicate records are identified and removed to avoid unnecessary repetition.
-3. **Feature and target separation:** The 16 numerical input features are separated from the target class.
+2. **Duplicate removal:** Duplicate records are identified and removed.
+3. **Feature and target separation:** The numerical input features are separated from the target class.
 4. **Label encoding:** The seven bean categories are converted into numerical class labels.
-5. **One-hot encoding:** Target labels are converted into one-hot encoded vectors for multi-class classification.
+5. **One-hot encoding:** Target labels are converted into one-hot encoded vectors.
 6. **Data splitting:** The dataset is divided into training, validation and testing subsets using stratified splitting.
-7. **Feature scaling:** StandardScaler is used to standardise numerical features.
+7. **Feature scaling:** StandardScaler is used to standardise the numerical features.
 
-The data is divided into approximately 70% training, 15% validation and 15% testing data.
+The dataset is divided approximately as follows:
+
+| Dataset split | Number of samples |
+|---|---:|
+| Training | 9,480 |
+| Validation | 2,031 |
+| Testing | 2,032 |
+| **Total** | **13,543** |
 
 The scaler is fitted only on the training data and then applied to the validation and testing data. This prevents information leakage from the evaluation datasets.
 
 ## 5. Exploratory Data Analysis
 
-Exploratory Data Analysis (EDA) is used to understand the structure and characteristics of the dataset before model development.
+Exploratory Data Analysis (EDA) is performed to understand the dataset before developing the neural network.
 
 The analysis includes:
 
@@ -117,9 +121,7 @@ The analysis includes:
 - Feature distribution visualisations.
 - Correlation analysis between numerical features.
 
-Visualisations are generated to identify relationships between the input features and understand the distribution of the different bean varieties.
-
-The correlation matrix also helps identify features that have strong relationships with one another.
+The generated visualisations help identify relationships between input features and differences in the distribution of the bean categories.
 
 ## 6. Neural Network Architecture
 
@@ -129,9 +131,9 @@ The network consists of:
 
 - An input layer containing 16 input features.
 - One or more configurable hidden layers.
-- An output layer containing seven neurons, representing the seven bean categories.
+- An output layer containing seven neurons representing the seven bean categories.
 
-The architecture is configurable, allowing the number of hidden layers and neurons to be changed during experimentation.
+The architecture is configurable, allowing the number of hidden layers and neurons to be adjusted during experimentation.
 
 ### 6.1 Forward Propagation
 
@@ -139,13 +141,9 @@ Forward propagation passes the input data through the network to generate predic
 
 Each layer performs a weighted calculation followed by an activation function:
 
-\[
-Z = XW+b
-\]
+Z = XW + b
 
-\[
-A=f(Z)
-\]
+A = f(Z)
 
 Where:
 
@@ -155,27 +153,19 @@ Where:
 - f represents the activation function.
 - A represents the output activation.
 
-The final layer uses Softmax to generate class probabilities.
+The final output layer uses Softmax to generate class probabilities.
 
 ### 6.2 Backpropagation
 
-Backpropagation calculates the gradients of the loss function with respect to the network weights and biases.
+Backpropagation calculates gradients of the loss function with respect to the network weights and biases.
 
-These gradients are used to update the model parameters and reduce classification error.
+These gradients are propagated backwards through the network and used to update model parameters.
 
 The implementation uses the combined Softmax and cross-entropy gradient:
 
-\[
-\delta = \frac{P-Y}{m}
-\]
+δ = (P - Y) / m
 
-Where:
-
-- P represents predicted class probabilities.
-- Y represents the one-hot encoded target labels.
-- m represents the batch size.
-
-The gradients are propagated backwards through the hidden layers using the appropriate activation derivatives.
+Where P represents predicted probabilities, Y represents the one-hot encoded target labels and m represents the batch size.
 
 ## 7. Activation Functions
 
@@ -185,9 +175,7 @@ Three activation functions are implemented.
 
 The Sigmoid function converts values into a range between zero and one.
 
-\[
-\sigma(x)=\frac{1}{1+e^{-x}}
-\]
+σ(x) = 1 / (1 + e⁻ˣ)
 
 **Advantages:**
 - Produces smooth outputs.
@@ -202,9 +190,7 @@ The Sigmoid function converts values into a range between zero and one.
 
 The Rectified Linear Unit function is defined as:
 
-\[
-ReLU(x)=\max(0,x)
-\]
+ReLU(x) = max(0, x)
 
 **Advantages:**
 - Computationally efficient.
@@ -216,15 +202,13 @@ ReLU(x)=\max(0,x)
 
 ### 7.3 Softmax
 
-Softmax converts the output layer values into class probabilities.
+Softmax converts output values into class probabilities.
 
-\[
-Softmax(z_i)=\frac{e^{z_i}}{\sum_j e^{z_j}}
-\]
+Softmax(zᵢ) = eᶻⁱ / Σⱼ eᶻʲ
 
-It is suitable for multi-class classification because it produces a probability distribution across the seven bean categories.
+It is suitable for multi-class classification because it generates a probability distribution across the seven bean categories.
 
-The implementation also includes a numerical gradient check to verify the Softmax backward calculation.
+A numerical gradient check is also included to verify the Softmax backward calculation.
 
 ## 8. Dropout Regularisation
 
@@ -232,40 +216,29 @@ Inverted dropout is implemented to reduce overfitting during neural network trai
 
 During training, a proportion of hidden-layer neurons are randomly deactivated. The remaining activations are scaled according to the dropout probability.
 
-The inverted dropout operation is:
-
-\[
-A_{dropout}=\frac{A\odot M}{1-p}
-\]
+A = (A × M) / (1 - p)
 
 Where:
 
 - A represents the original activations.
 - M represents the randomly generated dropout mask.
 - p represents the dropout probability.
-- \(\odot\) represents element-wise multiplication.
 
 The same dropout mask is applied during backpropagation to calculate the appropriate gradients.
 
-During testing and prediction, dropout is disabled so the network uses its complete learned architecture.
+During testing and prediction, dropout is disabled so the network uses all its learned neurons.
 
 ## 9. Optimisation Algorithms
 
-Two optimisation algorithms are implemented to update the network parameters.
+Two optimisation algorithms are implemented.
 
 ### 9.1 Stochastic Gradient Descent (SGD)
 
 SGD updates weights and biases using the calculated gradients.
 
-\[
-W_{new}=W_{old}-\eta dW
-\]
+W(new) = W(old) - ηdW
 
-Where:
-
-- W represents the weight matrix.
-- η represents the learning rate.
-- dW represents the weight gradient.
+Where η represents the learning rate and dW represents the weight gradient.
 
 SGD is used as a baseline optimisation method.
 
@@ -273,30 +246,15 @@ SGD is used as a baseline optimisation method.
 
 Momentum improves gradient-based optimisation by considering previous updates.
 
-\[
-v_t=\beta v_{t-1}+(1-\beta)dW_t
-\]
+It can help improve convergence and reduce fluctuations during training.
 
-\[
-W_t=W_{t-1}-\eta v_t
-\]
-
-Where:
-
-- \(v_t\) represents the momentum velocity.
-- β represents the momentum coefficient.
-- η represents the learning rate.
-- dW represents the current gradient.
-
-Momentum can help improve convergence and reduce fluctuations during training.
+The implementation uses momentum to update the network parameters.
 
 ## 10. Experimental Setup
 
-Different configurations are evaluated to investigate the effect of network architecture, activation functions, optimisers, dropout and learning-rate decay.
+Five different configurations are evaluated to investigate the effects of network architecture, activation functions, optimisers, dropout and learning-rate decay.
 
-The experiments include:
-
-| Experiment | Architecture | Activation | Optimiser | Dropout |
+| Experiment | Hidden layers | Activation | Optimiser | Dropout |
 |---|---|---|---|---|
 | Model 1 | [64] | ReLU | SGD | None |
 | Model 2 | [128, 64] | ReLU | Momentum | None |
@@ -306,9 +264,7 @@ The experiments include:
 
 The experiments use the same training, validation and testing split to support a fair comparison.
 
-The learning rate, momentum coefficient, number of epochs, batch size and other training parameters are configured in the notebook.
-
-The fifth experiment investigates the effect of reducing the learning rate during training.
+The learning rate, momentum coefficient, batch size and other training parameters are configured in the notebook.
 
 ## 11. Model Training and Validation
 
@@ -326,63 +282,89 @@ The training process includes:
 
 The validation dataset is used to compare the experimental configurations and select the best model.
 
-The final test dataset is used to evaluate the selected model's performance on unseen data.
+The final test dataset is used to evaluate the selected model on unseen data.
 
 ## 12. Results and Performance Evaluation
 
-The model evaluation includes several classification metrics.
+The selected model is:
 
-### 12.1 Evaluation Metrics
+**Model 3 – Dropout Momentum**
+
+The model uses two hidden layers containing 128 and 64 neurons, ReLU activation, Momentum optimisation and a dropout rate of 0.2.
+
+### 12.1 Final Test Results
+
+The latest completed evaluation produced the following results:
+
+| Evaluation metric | Result |
+|---|---:|
+| Test Accuracy | 92.57% |
+| Test Precision | 92.56% |
+| Test Recall | 92.57% |
+| Test F1-score | 92.56% |
+| Validation Loss | 0.2012 |
+| Validation Accuracy | 92.71% |
+
+These results indicate that the selected neural network achieved approximately 92.57% accuracy on the unseen test dataset.
+
+### 12.2 Evaluation Metrics
 
 - **Accuracy:** Measures the proportion of correctly classified samples.
-- **Precision:** Measures how many positive predictions are correct.
+- **Precision:** Measures how many predicted class assignments are correct.
 - **Recall:** Measures how many actual class samples are correctly identified.
 - **F1-score:** Provides a balance between precision and recall.
 - **Confusion matrix:** Shows correct and incorrect predictions for each class.
 
-### 12.2 Generated Results
+### 12.3 Generated Visualisations and Files
 
 The notebook generates the following outputs:
 
-| Output | Purpose |
+| File | Purpose |
 |---|---|
-| Validation_Model_Comparison | Compares experimental models |
-| Final_Test_Results | Final test evaluation |
-| Class_Performance | Class-level precision and recall metrics |
-| Per_Class_Accuracy | Accuracy for individual bean categories |
-| Training_History | Training and validation history |
-| accuracy_curve.png | Accuracy during training |
-| loss_curve.png | Loss during training |
-| confusion_matrix.png | Classification performance by class |
-| class_distribution.png | Distribution of bean categories |
-| correlation_matrix.png | Relationships between input features |
-| feature_distributions.png | Distribution of numerical features |
+| accuracy_curve.png | Displays training and validation accuracy |
+| loss_curve.png | Displays training and validation loss |
+| confusion_matrix.png | Shows classification performance by class |
+| class_distribution.png | Displays the distribution of bean categories |
+| correlation_matrix.png | Shows relationships between numerical features |
+| feature_distributions.png | Displays numerical feature distributions |
+| validation_accuracy_comparison.png | Compares validation accuracy |
+| validation_loss_comparison.png | Compares validation loss |
+| validation_metrics_comparison.png | Compares model evaluation metrics |
 
-The actual numerical results should be taken from the latest completed notebook execution and the corresponding CSV files in the results folder.
+### 12.4 Generated CSV Files
+
+| File | Description |
+|---|---|
+| Final_Test_Results.csv | Final selected model evaluation |
+| Validation_Model_Comparison.csv | Comparison of the five experiments |
+| Class_Labels.csv | Encoded class label information |
+| Class_Performance.csv | Class-level performance metrics |
+| Per_Class_Accuracy.csv | Accuracy for individual bean categories |
+| Training_History.csv | Training and validation history |
+
+The repository also contains saved model and preprocessing parameter files in NPZ format.
 
 ## 13. Discussion
 
-The experiments provide an opportunity to understand how different neural network configurations affect classification performance.
+The experimental comparison investigates how different neural network configurations affect classification performance.
 
-The baseline SGD model provides a reference point for evaluating more advanced configurations. The deeper Momentum model investigates whether additional hidden layers and momentum improve learning.
+The baseline SGD model provides a reference point for evaluating other configurations. The deeper Momentum model investigates the influence of additional hidden layers and momentum optimisation.
 
-The dropout experiment examines whether randomly deactivating hidden neurons helps reduce overfitting and improve generalisation.
+The dropout experiment evaluates whether randomly deactivating hidden neurons helps improve generalisation. Model 3 was selected as the best model based on the validation comparison.
 
-The Sigmoid experiment provides a comparison with ReLU and helps demonstrate the influence of activation functions on neural network training.
+The Sigmoid experiment provides a comparison with ReLU and demonstrates how activation functions can influence learning behaviour. The final experiment investigates the effect of learning-rate decay.
 
-Finally, the learning-rate decay experiment investigates whether gradually reducing the learning rate improves convergence.
-
-The best-performing model should be selected using validation performance, while the test results should be used for the final evaluation.
+The selected model achieved 92.57% test accuracy, indicating that the NumPy-based neural network was able to classify the majority of the unseen dry bean samples correctly.
 
 ## 14. Limitations
 
-Although the neural network provides a useful implementation of multi-class classification, some limitations remain:
+Although the implementation provides a useful approach to multi-class classification, some limitations remain:
 
 - The dataset contains numerical measurements rather than raw bean images.
 - Model performance depends on the selected architecture and hyperparameters.
-- Training neural networks from scratch requires careful gradient implementation.
-- Some classes may be more difficult to distinguish than others.
-- Additional experiments could investigate different network sizes and regularisation settings.
+- Neural networks implemented from scratch require careful gradient calculations.
+- Some bean varieties may be more difficult to distinguish than others.
+- Further experimentation could investigate additional architectures and regularisation configurations.
 
 ## 15. Conclusion and Future Improvements
 
@@ -390,7 +372,9 @@ This project demonstrates the development of a multi-layer neural network from s
 
 The implementation covers the main stages of neural network development, including data preprocessing, activation functions, forward propagation, backpropagation, inverted dropout and optimisation algorithms.
 
-Different network configurations are evaluated to understand how architecture, activation functions, optimisers and regularisation influence classification performance.
+Five experimental configurations were evaluated to investigate how architecture, activation functions, optimisers, dropout and learning-rate decay influence classification performance.
+
+The selected Dropout Momentum model achieved approximately 92.57% test accuracy.
 
 Future improvements could include testing additional network architectures, exploring different dropout probabilities, experimenting with alternative learning rates and comparing the NumPy implementation with established machine learning frameworks.
 
@@ -416,18 +400,19 @@ Dry-Bean-Neural-Network/
     ├── validation_accuracy_comparison.png
     ├── validation_loss_comparison.png
     ├── validation_metrics_comparison.png
-    ├── Validation_Model_Comparison.csv
-    ├── Final_Test_Results.csv
+    ├── Class_Labels.csv
     ├── Class_Performance.csv
+    ├── Final_Test_Results.csv
     ├── Per_Class_Accuracy.csv
     ├── Training_History.csv
-    ├── best_model_parameters.npz
+    ├── Validation_Model_Comparison.csv
     ├── Dry_Bean_Best_Model_Parameters.npz
     ├── Dry_Bean_Preprocessing_Parameters.npz
+    ├── best_model_parameters.npz
     └── scaler_parameters.npz
 ```
 
-The results folder is populated after the notebook completes successfully. The exact generated filenames should be checked against the latest execution.
+The results directory contains generated visualisations, evaluation tables and saved model parameters.
 
 ## 17. Technologies and Libraries
 
@@ -438,7 +423,7 @@ The project uses the following technologies:
 - **Pandas:** Dataset loading and data manipulation.
 - **Matplotlib:** Visualisation of training and evaluation results.
 - **Seaborn:** Statistical data visualisation.
-- **Scikit-learn:** Data splitting, feature scaling and classification evaluation utilities.
+- **Scikit-learn:** Data splitting, feature scaling and evaluation utilities.
 - **Google Colab:** Cloud-based notebook development.
 - **Git and GitHub:** Version control and project collaboration.
 
@@ -468,23 +453,23 @@ Download the Dry Bean Dataset from the UCI Machine Learning Repository and uploa
 
 ### Step 5: Run the Notebook
 
-Execute the notebook cells in order. The notebook performs preprocessing, model training, validation, model selection and final evaluation.
+Execute the notebook. It performs preprocessing, model training, validation, model selection and final evaluation.
 
 ### Step 6: Review the Results
 
-The generated graphs, evaluation tables and saved model parameters are stored in the results directory. The notebook also prepares a ZIP archive containing the generated outputs.
+The generated graphs, evaluation tables and saved model parameters are stored in the results directory.
 
 ## 19. Version Control and GitHub
 
-GitHub is used to maintain the project source code, documentation and development history.
+GitHub is used to maintain the project source code, documentation, generated results and development history.
 
-The repository records changes made during development through Git commits.
+The repository records changes made during development through Git commits. This provides a history of implementation, corrections and improvements.
 
-The repository is available at:
+**GitHub repository:**
 
 https://github.com/tharun2098/Dry-Bean-Neural-Network
 
-The notebook and README document the implementation and experimental methodology. Further commits should record meaningful improvements, corrections and updates to the project.
+The repository is publicly accessible. The project notebook and README document the implementation and experimental methodology.
 
 ## 20. References
 
