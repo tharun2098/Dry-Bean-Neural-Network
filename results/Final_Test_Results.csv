@@ -1,0 +1,2 @@
+Selected Model,Test Accuracy,Test Precision,Test Recall,Test F1 Score,Validation Loss,Validation Accuracy
+Model 3 - Dropout Momentum,0.9256889763779528,0.9255907458227564,0.9256889763779528,0.9256133018589345,0.20124615646430705,0.9271294928606598
