@@ -1,0 +1,23 @@
+{
+    "Dataset": "Intel Image Classification",
+    "Classes": [
+        "buildings",
+        "forest",
+        "glacier",
+        "mountain",
+        "sea",
+        "street"
+    ],
+    "Number_of_Classes": 6,
+    "Image_Size": 128,
+    "Batch_Size": 64,
+    "Random_Seed": 42,
+    "Device": "cuda",
+    "Best_Model": "Best ResNet18",
+    "Best_ResNet_Learning_Rate": 0.0003,
+    "Models": [
+        "Baseline CNN",
+        "Improved CNN with augmentation and dropout",
+        "ResNet18 transfer learning"
+    ]
+}
