@@ -42,7 +42,6 @@ The dataset contains numerical measurements extracted from images of dry beans. 
 | Classification classes | 7 |
 | Data type | Numerical |
 | Problem type | Multi-class classification |
-
 ### 3.2 Classification Categories
 
 The seven bean varieties are:
