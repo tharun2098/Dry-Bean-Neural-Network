@@ -10,18 +10,17 @@ Furthermore, the project compares different neural network architectures, activa
 
 ## 2. Project Objectives
 
-The main objectives are:
+The main objectives of this project are:
 
-- Select and analyse a suitable classification dataset.
-- Perform data cleaning, preprocessing and exploratory data analysis.
-- Implement Sigmoid, ReLU and Softmax activation functions.
-- Develop forward and backward propagation.
-- Implement inverted dropout for regularisation.
-- Implement Stochastic Gradient Descent (SGD).
-- Implement SGD with Momentum.
-- Develop a configurable fully connected neural network using object-oriented programming.
-- Compare different neural network architectures and hyperparameters.
-- Evaluate model performance using classification metrics and visualisations.
+- To select and analyse the Dry Bean Dataset for a multi-class classification problem.
+- To perform data preprocessing, feature scaling and exploratory data analysis.
+- To implement Sigmoid, ReLU and Softmax activation functions using NumPy.
+- To implement forward propagation and backpropagation manually.
+- To investigate inverted dropout as a regularisation technique.
+- To implement and compare different optimisation algorithms.
+- To develop a configurable multi-layer neural network supporting different architectures and hyperparameters.
+- To evaluate model performance using accuracy, precision, recall and F1-score.
+- To compare different model configurations and identify the best-performing model using validation results.
 
 ## 3. Dataset Description
 
