@@ -2,11 +2,11 @@
 
 ## 1. Project Overview
 
-This project focuses on developing and evaluating a multi-layer fully connected neural network to classify different varieties of dry beans. The neural network is implemented from scratch using Python and NumPy, without using deep learning frameworks such as TensorFlow or PyTorch for neural network construction and training.
+This project focuses on the development and evaluation of a multi-layer fully connected neural network for classifying seven different varieties of dry beans using the Dry Bean Dataset. The neural network is implemented from scratch using Python and NumPy, without relying on deep learning frameworks such as TensorFlow or PyTorch for model construction and training.
 
-The main purpose of this project is to understand the internal working principles of neural networks, including forward propagation, activation functions, backpropagation, gradient calculation, optimisation algorithms and regularisation techniques.
+The primary aim of this project is to explore and understand the fundamental principles behind artificial neural networks. These include forward propagation, activation functions, loss calculation, backpropagation, gradient computation and optimisation algorithms. Different regularisation techniques are also investigated to understand how they can improve model generalisation and reduce overfitting.
 
-The project also evaluates different neural network architectures, activation functions, optimisation methods and dropout configurations to understand their influence on classification performance.
+Furthermore, the project compares different neural network architectures, activation functions, optimisation methods and dropout configurations. Their effects on training behaviour and classification performance are evaluated using validation and test data. The experiments help identify an appropriate model configuration for accurately classifying dry bean varieties.
 
 ## 2. Project Objectives
 
