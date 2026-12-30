@@ -81,30 +81,24 @@ These measurements describe the physical dimensions and geometric characteristic
 
 The Dry Bean Dataset was selected because it provides a suitable multi-class classification problem for implementing a neural network from scratch. It contains multiple numerical features and seven target categories, making it useful for investigating how different neural network configurations influence classification performance.
 
-## 4. Data Preprocessing
-
-Data preprocessing is important because neural networks are sensitive to the scale and quality of input features.
+4. Data Preprocessing
+Data preprocessing is an essential stage in preparing the Dry Bean Dataset for neural network training. Since neural networks are sensitive to input quality, feature scale and target representation, appropriate preprocessing techniques are applied to improve training stability and model performance.
 
 The following operations are performed:
-
-1. **Dataset loading:** The original Excel dataset is extracted and loaded using Python libraries.
-2. **Duplicate removal:** Duplicate records are identified and removed.
-3. **Feature and target separation:** The numerical input features are separated from the target class.
-4. **Label encoding:** The seven bean categories are converted into numerical class labels.
-5. **One-hot encoding:** Target labels are converted into one-hot encoded vectors.
-6. **Data splitting:** The dataset is divided into training, validation and testing subsets using stratified splitting.
-7. **Feature scaling:** StandardScaler is used to standardise the numerical features.
-
-The dataset is divided approximately as follows:
-
-| Dataset split | Number of samples |
-|---|---:|
-| Training | 9,480 |
-| Validation | 2,031 |
-| Testing | 2,032 |
-| **Total** | **13,543** |
-
-The scaler is fitted only on the training data and then applied to the validation and testing data. This prevents information leakage from the evaluation datasets.
+1. Dataset loading: The original Excel dataset is loaded using Python libraries for data inspection and preparation.
+2. Duplicate removal: Duplicate observations are identified and removed to reduce repeated information and improve data quality.
+3. Feature and target separation: The 16 numerical measurements are separated from the target variable, which represents the bean classification category.
+4. Label encoding: The seven bean categories are converted into numerical labels so that they can be processed by the neural network.
+5. One-hot encoding: The numerical class labels are transformed into one-hot encoded vectors to support multi-class classification using the Softmax output layer.
+6. Data splitting: Stratified splitting is used to divide the dataset into training, validation and testing subsets while maintaining the approximate class distribution.
+7. Feature scaling: StandardScaler standardises the numerical input features. This helps prevent features with larger numerical ranges from dominating the learning process.
+Dataset splitting
+Dataset split	Number of samples
+Training	9,480
+Validation	2,031
+Testing	2,032
+Total	13,543
+The StandardScaler is fitted exclusively on the training dataset. The same fitted transformation is then applied to the validation and testing datasets. This approach prevents information from the evaluation datasets from influencing the scaling process and helps reduce data leakage.
 
 ## 5. Exploratory Data Analysis
 
