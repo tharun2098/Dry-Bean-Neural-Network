@@ -81,7 +81,7 @@ These measurements describe the physical dimensions and geometric characteristic
 
 The Dry Bean Dataset was selected because it provides a suitable multi-class classification problem for implementing a neural network from scratch. It contains multiple numerical features and seven target categories, making it useful for investigating how different neural network configurations influence classification performance.
 
-4. Data Preprocessing
+**##4. Data Preprocessing**
 Data preprocessing is an essential stage in preparing the Dry Bean Dataset for neural network training. Since neural networks are sensitive to input quality, feature scale and target representation, appropriate preprocessing techniques are applied to improve training stability and model performance.
 
 The following operations are performed:
@@ -100,20 +100,18 @@ Testing	2,032
 Total	13,543
 The StandardScaler is fitted exclusively on the training dataset. The same fitted transformation is then applied to the validation and testing datasets. This approach prevents information from the evaluation datasets from influencing the scaling process and helps reduce data leakage.
 
-## 5. Exploratory Data Analysis
+**##5. Exploratory Data Analysis**
 
-Exploratory Data Analysis (EDA) is performed to understand the dataset before developing the neural network.
+Exploratory Data Analysis (EDA) is performed to understand the structure, quality and characteristics of the Dry Bean Dataset before developing the neural network. It helps identify patterns, possible data-quality issues and relationships between numerical features.
 
 The analysis includes:
-
-- Dataset dimensions and feature information.
-- Missing-value inspection.
-- Duplicate-record inspection.
-- Distribution of the seven bean classes.
-- Feature distribution visualisations.
-- Correlation analysis between numerical features.
-
-The generated visualisations help identify relationships between input features and differences in the distribution of the bean categories.
+1. Dataset dimensions and feature information: The number of observations, input features and target classes are examined to understand the overall dataset structure.
+2. Missing-value inspection: The dataset is checked for missing observations to identify incomplete records that could affect model training.
+3. Duplicate-record inspection: Duplicate observations are examined to assess data consistency and avoid unnecessary repetition.
+4. Class distribution analysis: The distribution of the seven bean categories is investigated to identify whether the dataset is balanced or contains differences in class representation.
+5. Feature distribution analysis: Statistical summaries and visualisations are used to examine the distribution and variation of numerical features, including their ranges and potential outliers.
+6. Correlation analysis: Relationships between numerical features are examined using a correlation matrix to identify strongly associated variables and possible feature redundancy.
+The visualisations provide an overview of the dataset and help identify differences in the numerical characteristics of the bean categories. These findings support decisions about preprocessing, feature scaling and subsequent neural network experiments.
 
 ## 6. Neural Network Architecture
 
