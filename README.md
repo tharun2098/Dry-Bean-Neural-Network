@@ -410,13 +410,15 @@ The results directory contains generated visualisations, evaluation tables and s
 The project uses the following technologies:
 
 - **Python:** Main programming language.
-- **NumPy:** Numerical calculations and neural network implementation.
+- **NumPy:** Numerical calculations and implementation of the neural network, including forward propagation, backpropagation and parameter updates.
 - **Pandas:** Dataset loading and data manipulation.
 - **Matplotlib:** Visualisation of training and evaluation results.
 - **Seaborn:** Statistical data visualisation.
 - **Scikit-learn:** Data splitting, feature scaling and evaluation utilities.
-- **Google Colab:** Cloud-based notebook development.
-- **Git and GitHub:** Version control and project collaboration.
+- **Google Colab:** Cloud-based notebook development and execution.
+- **Git and GitHub:** Version control, commit history and project collaboration.
+
+The neural network training process and parameter updates are implemented using NumPy rather than a deep learning framework. Scikit-learn is used only for supporting data-processing and evaluation tasks.
 
 The neural network training and parameter updates are implemented using NumPy rather than a deep learning framework.
 
