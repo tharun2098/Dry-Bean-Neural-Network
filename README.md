@@ -346,6 +346,7 @@ The Sigmoid experiment provides a comparison with ReLU and demonstrates how acti
 
 The selected model achieved 92.57% test accuracy, indicating that the NumPy-based neural network was able to classify the majority of the unseen dry bean samples correctly.
 
+
 ## 14. Limitations
 
 Although the implementation provides a useful approach to multi-class classification, some limitations remain:
